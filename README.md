@@ -28,7 +28,7 @@ What survives is the part that makes RoboDojo hard: one model has to do memory, 
     python3 eval.py           # reference scores: a gripper that does nothing, random actions
     python3 train.py          # the baseline: about 2 minutes, prints the score
 
-`make_data.py` writes the same file on every machine: sha256 `c05ee5b063f5cfdfecede2d725e01bb3237dbb937fcd20d4f51182108ec65c0c`. If yours differs, your numpy changed the random numbers; report it in an issue.
+`make_data.py` writes the same data on every machine: data sha256 `8f638cf003f857a7b819a5efb6ea9002ef39ca525e9bfe9e936b9435994b53fa` (array contents rounded to 5 decimals). The .npz file itself can differ between NumPy versions in the last bit of a few numbers, so its file hash is not checked. If your data sha256 differs, report it in an issue.
 
 ## The table
 

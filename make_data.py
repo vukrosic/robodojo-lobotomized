@@ -2,7 +2,8 @@
 
 The scripted expert (tasks.Expert) solves each task from seeds 0 ... N_DEMOS - 1 (the evaluation uses seeds from
 100000). A demonstration ends one step after the episode reaches progress 1; the rare one that never gets there
-is dropped. The file is the same on every machine; the script prints its sha256.
+is dropped. The data is the same on every machine; the script prints its data sha256 (array contents rounded to
+5 decimals: the .npz file itself can differ in the last bit of a few numbers between NumPy versions).
 
     obs          (N, 96) float32   observation before each action
     action       (N, 3)  float32   the expert's action: target x, y, grip
@@ -38,6 +39,16 @@ def demos(task, seeds):
     return [(obs[i, :end[i]], act[i, :end[i]]) for i in keep], len(seeds) - len(keep)
 
 
+def data_hash(path):
+    """sha256 of the arrays, floats rounded to 5 decimals, so the last-bit float differences between NumPy builds
+    (66 of 12 million numbers between NumPy 2.2 on macOS and 2.5 on Linux) give the same hash."""
+    d, h = np.load(path), hashlib.sha256()
+    for k in ("obs", "action", "episode_ends", "task"):
+        a = d[k]
+        h.update(np.ascontiguousarray(np.round(a.astype(np.float64), 5) if a.dtype.kind == "f" else a).tobytes())
+    return h.hexdigest()
+
+
 def main():
     t0 = time.time()
     O, A, ends, task_of, n = [], [], [], [], 0
@@ -53,8 +64,8 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     np.savez_compressed(OUT, obs=np.concatenate(O), action=np.concatenate(A), episode_ends=np.array(ends),
                         task=np.array(task_of))
-    h = hashlib.sha256(open(OUT, "rb").read()).hexdigest()
-    print(f"wrote {OUT}: {n:,} steps, {os.path.getsize(OUT) / 1e6:.1f} MB, sha256 {h[:16]}, {time.time() - t0:.1f}s")
+    h = data_hash(OUT)
+    print(f"wrote {OUT}: {n:,} steps, {os.path.getsize(OUT) / 1e6:.1f} MB, data sha256 {h[:16]}, {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":
