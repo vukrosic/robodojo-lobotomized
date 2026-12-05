@@ -77,6 +77,7 @@ The scripted expert in `tasks.py` solves 100% of the episodes. It sees the true 
 
 | score | success | FLOPs | date | name | who | what changed |
 |---|---|---|---|---|---|---|
+| 0.68 ± 0.02 | 0.51 | 4.98e12 | 2026-12-03 | [semantic-stable](records/2026-12-03_zz_semantic_stable/) | [Wells-AIM](https://github.com/Wells-AIM) | MLP that picks a visible object, place or start position as the target, plus a small object-matching network for the language tasks and grip retries; 83,770 parameters. Submitted 0.67; maintainer rerun 0.68 (public), 0.69 (private seed) |
 | 0.18 ± 0.02 | 0.07 | 5.00e12 | 2026-12-01 | [baseline](records/2026-12-01_baseline/) | vukrosic | behavior cloning transformer, 76,440 parameters, one token per object, 2 observations in, 8 moves out, 4 executed |
 
 Baseline scores by dimension:
